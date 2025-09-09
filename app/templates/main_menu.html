@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Auction</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <h1>Welcome to the Online Auction</h1>
+    <div>
+        <a href="/create_auction">Create New Auction</a> |
+        <a href="/logout">Logout</a>
+    </div>
+    <h2>All Auctions</h2>
+    <ul>
+        {% for auction in auctions %}
+        <li>
+            <strong>{{ auction.title }}</strong><br>
+            Description: {{ auction.description }}<br>
+            Starting Price: ${{ auction.starting_price }}<br>
+            <a href="/create_bid/{{ auction.id }}">Place a Bid</a>
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
